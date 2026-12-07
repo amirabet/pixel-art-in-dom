@@ -234,13 +234,9 @@ const uploadInput = document.getElementById("image-upload");
 
         context.putImageData(imageData, 0, 0);
 
-        const originalPreview = originalWrap.querySelector("img");
-        const previewBounds = originalPreview.getBoundingClientRect();
         outputCanvas = document.createElement("canvas");
         outputCanvas.width = sourceImage.naturalWidth;
         outputCanvas.height = sourceImage.naturalHeight;
-        outputCanvas.style.width = `${previewBounds.width}px`;
-        outputCanvas.style.height = `${previewBounds.height}px`;
         const outputContext = outputCanvas.getContext("2d");
         outputContext.imageSmoothingEnabled = false;
         outputContext.drawImage(

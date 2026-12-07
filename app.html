@@ -47,6 +47,10 @@
         color: #a1a1aa;
       }
 
+      .subtitle a {
+        color: #a5b4fc;
+      }
+
       .toolbar,
       .panel {
         border: 1px solid #30303a;
@@ -144,6 +148,7 @@
       }
 
       .canvas-wrap {
+        --preview-content-height: calc(clamp(260px, 60vh, 520px) - 32px);
         display: grid;
         flex: none;
         height: clamp(260px, 60vh, 520px);
@@ -176,22 +181,13 @@
         object-fit: contain;
       }
 
-      .canvas-wrap > img {
-        max-height: 100%;
+      .canvas-wrap > img,
+      .canvas-wrap > canvas {
+        max-height: var(--preview-content-height);
       }
 
       canvas {
         image-rendering: pixelated;
-      }
-
-      #pixelated-wrap {
-        overflow: auto;
-        place-items: safe center;
-      }
-
-      #pixelated-wrap canvas {
-        max-width: none;
-        max-height: none;
       }
 
       .panel-actions {
@@ -216,6 +212,7 @@
         }
 
         .canvas-wrap {
+          --preview-content-height: calc(clamp(260px, 60vh, 420px) - 32px);
           height: clamp(260px, 60vh, 420px);
         }
 
@@ -243,6 +240,7 @@
       <p class="subtitle">
         <b>Upload an image, adjust the settings, and export the result.</b>
       </p>
+      <p class="subtitle"><a href="index.html">more examples</a></p>
 
       <div class="toolbar">
         <div class="control">
@@ -545,13 +543,9 @@
 
         context.putImageData(imageData, 0, 0);
 
-        const originalPreview = originalWrap.querySelector("img");
-        const previewBounds = originalPreview.getBoundingClientRect();
         outputCanvas = document.createElement("canvas");
         outputCanvas.width = sourceImage.naturalWidth;
         outputCanvas.height = sourceImage.naturalHeight;
-        outputCanvas.style.width = `${previewBounds.width}px`;
-        outputCanvas.style.height = `${previewBounds.height}px`;
         const outputContext = outputCanvas.getContext("2d");
         outputContext.imageSmoothingEnabled = false;
         outputContext.drawImage(
