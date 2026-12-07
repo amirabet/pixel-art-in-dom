@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Demo Universal Pixel Art (128/256 colores + Transparencia)</title>
+    <title>Universal Pixel Art Demo (128/256 Colors + Transparency)</title>
     <link rel="stylesheet" href="pixel-art.css" />
   </head>
   <body>
-    <h1>Conversor Universal Pixel Art en el DOM</h1>
+    <h1>Universal Pixel Art Converter in the DOM</h1>
     <p>
-      Todas las imágenes con la clase <code>.pixel-art</code> se reducen en un
-      canvas temporal, se cuantizan (128/256 colores) con dithering opcional y
-      se escalan de forma nítida.
+      All images with the <code>.pixel-art</code> class are reduced on a
+      temporary canvas, quantized (128/256 colors) with optional dithering,
+      and scaled sharply.
     </p>
 
-    <!-- Controles en caliente para probar la actualización dinámica de atributos data-pixel-* -->
+    <!-- Live controls to test dynamic updates of data-pixel-* attributes -->
     <div class="controls">
       <label>
-        Ancho base global (px):
+        Global base width (px):
         <input type="range" id="ctrl-width" min="32" max="180" value="96" />
         <span id="ctrl-width-val">96</span>
       </label>
 
       <label>
-        Paleta global:
+        Global palette:
         <select id="ctrl-colors">
-          <option value="256" selected>256 colores</option>
-          <option value="128">128 colores</option>
-          <option value="64">64 colores</option>
+          <option value="256" selected>256 colors</option>
+          <option value="128">128 colors</option>
+          <option value="64">64 colors</option>
         </select>
       </label>
 
@@ -38,9 +38,9 @@
     </div>
 
     <div class="gallery">
-      <!-- 1. Fotografía panorámica de paisaje -->
+      <!-- 1. Panoramic landscape photograph -->
       <div class="card">
-        <h2>1. Fotografía de Paisaje (Configuración Global)</h2>
+        <h2>1. Landscape Photograph (Global Configuration)</h2>
         <p><code>data-pixel-width="180" data-pixel-colors="256"</code></p>
         <div class="checkerboard">
           <img
@@ -49,7 +49,7 @@
             data-pixel-width="180"
             data-pixel-colors="256"
             src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
-            alt="Paisaje de montaña"
+            alt="Mountain landscape"
           />
         </div>
         <div class="checkerboard original">
@@ -57,14 +57,14 @@
           <img
             crossorigin="anonymous"
             src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
-            alt="Paisaje de montaña"
+            alt="Mountain landscape"
           />
         </div>
       </div>
 
-      <!-- 2. Escena urbana nocturna de alto contraste -->
+      <!-- 2. High-contrast nocturnal city scene -->
       <div class="card">
-        <h2>2. Escena Nocturna Neón (256 colores, 112px)</h2>
+        <h2>2. Neon Night Scene (256 colors, 112px)</h2>
         <p><code>data-pixel-width="112" data-pixel-colors="32"</code></p>
         <div class="checkerboard">
           <img
@@ -73,7 +73,7 @@
             data-pixel-width="112"
             data-pixel-colors="32"
             src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80"
-            alt="Ciudad nocturna"
+            alt="Nighttime city"
           />
         </div>
         <div class="checkerboard original">
@@ -81,14 +81,14 @@
           <img
             crossorigin="anonymous"
             src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80"
-            alt="Ciudad nocturna"
+            alt="Nighttime city"
           />
         </div>
       </div>
 
-      <!-- 3. Fotografía cuadrada macro / naturaleza -->
+      <!-- 3. Square macro/nature photograph -->
       <div class="card">
-        <h2>3. Fotografía Macro (56px, muy retro)</h2>
+        <h2>3. Macro Photograph (56px, very retro)</h2>
         <p><code>data-pixel-width="56" data-pixel-colors="128"</code></p>
         <div class="checkerboard">
           <img
@@ -97,7 +97,7 @@
             data-pixel-width="56"
             data-pixel-colors="128"
             src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
-            alt="Flores macro"
+            alt="Macro flowers"
           />
         </div>
         <div class="checkerboard original">
@@ -105,14 +105,14 @@
           <img
             crossorigin="anonymous"
             src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
-            alt="Flores macro"
+            alt="Macro flowers"
           />
         </div>
       </div>
 
-      <!-- 4. Noche estrellada en estilo pixel art -->
+      <!-- 4. Starry night in pixel art style -->
       <div class="card">
-        <h2>4. Noche Estrellada (56px, muy retro)</h2>
+        <h2>4. Starry Night (56px, very retro)</h2>
         <p><code>data-pixel-width="56" data-pixel-colors="128"</code></p>
         <div class="checkerboard">
           <img
@@ -121,7 +121,7 @@
             data-pixel-width="56"
             data-pixel-colors="128"
             src="https://upload.wikimedia.org/wikipedia/commons/6/66/VanGogh-starry_night_ballance1.jpg"
-            alt="Flores macro"
+            alt="Macro flowers"
           />
         </div>
         <div class="checkerboard original">
@@ -129,14 +129,14 @@
           <img
             crossorigin="anonymous"
             src="https://upload.wikimedia.org/wikipedia/commons/6/66/VanGogh-starry_night_ballance1.jpg"
-            alt="Flores macro"
+            alt="Macro flowers"
           />
         </div>
       </div>
 
-      <!-- 5. Retrato vertical con 128 colores -->
+      <!-- 5. Vertical portrait with 128 colors -->
       <div class="card">
-        <h2>5. Retrato Vertical (128 colores, 80px)</h2>
+        <h2>5. Vertical Portrait (128 colors, 80px)</h2>
         <p><code>data-pixel-width="80" data-pixel-colors="128"</code></p>
         <div class="checkerboard">
           <img
@@ -146,7 +146,7 @@
             data-pixel-colors="128"
             data-pixel-dither="true"
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-            alt="Retrato"
+            alt="Portrait"
           />
         </div>
         <div class="checkerboard original">
@@ -154,14 +154,14 @@
           <img
             crossorigin="anonymous"
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-            alt="Retrato"
+            alt="Portrait"
           />
         </div>
       </div>
 
-      <!-- 6. PNG con transparencia (sin dithering) -->
+      <!-- 6. PNG with transparency (no dithering) -->
       <div class="card">
-        <h2>6. PNG con Transparencia (Sin dithering)</h2>
+        <h2>6. PNG with Transparency (No dithering)</h2>
         <p>
           <code
             >data-pixel-width="64" data-pixel-colors="128"
@@ -176,7 +176,7 @@
             data-pixel-colors="128"
             data-pixel-dither="false"
             src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"
-            alt="Dados con transparencia PNG"
+            alt="Dice with PNG transparency"
           />
         </div>
         <div class="checkerboard original">
@@ -184,14 +184,14 @@
           <img
             crossorigin="anonymous"
             src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"
-            alt="Dados con transparencia PNG"
+            alt="Dice with PNG transparency"
           />
         </div>
       </div>
 
-      <!-- 7. Ilustración / Logo vectorial rasterizado con transparencia -->
+      <!-- 7. Rasterized vector illustration/logo with transparency -->
       <div class="card">
-        <h2>7. Icono / Ilustración con Transparencia</h2>
+        <h2>7. Icon/Illustration with Transparency</h2>
         <p>
           <code
             >data-pixel-width="72" data-pixel-colors="256"
@@ -206,7 +206,7 @@
             data-pixel-colors="256"
             data-pixel-smooth="true"
             src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
-            alt="Logo con fondo transparente"
+            alt="Logo with transparent background"
           />
         </div>
         <div class="checkerboard original">
@@ -214,14 +214,14 @@
           <img
             crossorigin="anonymous"
             src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
-            alt="Logo con fondo transparente"
+            alt="Logo with transparent background"
           />
         </div>
       </div>
 
-      <!-- 8. Icono a Color -->
+      <!-- 8. Color icon -->
       <div class="card">
-        <h2>8. Icono a Color con Transparencia</h2>
+        <h2>8. Color Icon with Transparency</h2>
         <p><code>data-pixel-width="56" data-pixel-colors="128"</code></p>
         <div class="checkerboard">
           <img
@@ -230,7 +230,7 @@
             data-pixel-width="56"
             data-pixel-colors="128"
             src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Kawaii_earth_clipart.svg"
-            alt="Flores macro"
+            alt="Macro flowers"
           />
         </div>
         <div class="checkerboard original">
@@ -240,7 +240,7 @@
             data-pixel-width="56"
             data-pixel-colors="128"
             src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Kawaii_earth_clipart.svg"
-            alt="Flores macro"
+            alt="Macro flowers"
           />
         </div>
       </div>
@@ -249,17 +249,17 @@
     <script src="pixel-art.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // Inicializar procesamiento universal sobre la clase .pixel-art
+        // Initialize universal processing for the .pixel-art class
         PixelArt.init("pixel-art", {
           targetWidth: 96,
           maxColors: 256,
           useDither: true,
           alphaThreshold: 128,
           smoothDownscale: false,
-          keepDisplaySize: false, // En la demo dejamos que CSS controle el ancho responsivo
+          keepDisplaySize: false, // In the demo, let CSS control the responsive width
         });
 
-        // Controles interactivos para demostrar cambios en caliente sobre data-pixel-*
+        // Interactive controls to demonstrate live changes to data-pixel-* attributes
         const widthInput = document.getElementById("ctrl-width");
         const widthVal = document.getElementById("ctrl-width-val");
         const colorsSelect = document.getElementById("ctrl-colors");
