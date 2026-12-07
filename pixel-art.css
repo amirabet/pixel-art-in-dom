@@ -7,11 +7,17 @@
 
 /* Estilos opcionales para la demo */
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: "Pixelify Sans", system-ui, -apple-system, sans-serif;
   background-color: #121216;
   color: #f0f0f5;
   margin: 0;
   padding: 2rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
 }
 
 h1 {

@@ -4,10 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pixel Art Image Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         color-scheme: dark;
-        font-family: system-ui, -apple-system, BlinkSegoe UI, sans-serif;
+        font-family:
+          "Pixelify Sans",
+          system-ui,
+          -apple-system,
+          BlinkSegoe UI,
+          sans-serif;
       }
 
       * {
@@ -148,7 +159,11 @@
           linear-gradient(45deg, transparent 75%, #343440 75%),
           linear-gradient(-45deg, transparent 75%, #343440 75%);
         background-size: 16px 16px;
-        background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        background-position:
+          0 0,
+          0 8px,
+          8px -8px,
+          -8px 0;
       }
 
       canvas,
@@ -218,7 +233,16 @@
   <body>
     <main>
       <h1>Pixel Art Image Generator</h1>
-      <p class="subtitle">Upload an image, adjust the settings, and export the result.</p>
+      <p class="subtitle">
+        Pixel width sets the low-resolution pixel grid, while the palette limits
+        the number of colors. Optional Floyd-Steinberg dithering distributes
+        color error between neighboring pixels. The result is then enlarged with
+        crisp pixel edges to match the original image dimensions, while
+        retaining transparency.
+      </p>
+      <p class="subtitle">
+        <b>Upload an image, adjust the settings, and export the result.</b>
+      </p>
 
       <div class="toolbar">
         <div class="control">
@@ -229,7 +253,13 @@
         <div class="control range-control">
           <label for="width-control">Pixel width</label>
           <div class="control-row">
-            <input id="width-control" type="range" min="16" max="240" value="96" />
+            <input
+              id="width-control"
+              type="range"
+              min="16"
+              max="240"
+              value="96"
+            />
             <span id="width-value">96 px</span>
           </div>
         </div>
@@ -249,7 +279,6 @@
           <input id="dither-control" type="checkbox" checked />
           <span>Dithering</span>
         </label>
-
       </div>
 
       <div class="workspace">
@@ -266,7 +295,12 @@
             <span class="empty-state">The result will appear here</span>
           </div>
           <div class="panel-actions">
-            <button id="download-button" type="button" class="secondary" disabled>
+            <button
+              id="download-button"
+              type="button"
+              class="secondary"
+              disabled
+            >
               Download PNG
             </button>
           </div>
@@ -317,7 +351,10 @@
       });
 
       [widthControl, paletteControl, ditherControl].forEach((control) => {
-        control.addEventListener(control.type === "checkbox" ? "change" : "input", scheduleRender);
+        control.addEventListener(
+          control.type === "checkbox" ? "change" : "input",
+          scheduleRender,
+        );
       });
 
       widthControl.addEventListener("input", () => {
@@ -405,9 +442,7 @@
             sums[1] += pixel[1];
             sums[2] += pixel[2];
           }
-          return sums.map((sum) =>
-            Math.round(sum / bucket.length),
-          );
+          return sums.map((sum) => Math.round(sum / bucket.length));
         });
       }
 

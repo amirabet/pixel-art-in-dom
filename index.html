@@ -4,14 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Universal Pixel Art Demo (128/256 Colors + Transparency)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="pixel-art.css" />
   </head>
   <body>
     <h1>Universal Pixel Art Converter in the DOM</h1>
     <p>
-      All images with the <code>.pixel-art</code> class are reduced on a
-      temporary canvas, quantized (128/256 colors) with optional dithering,
-      and scaled sharply.
+      All images with the <code>.pixel-art</code> class are reduced on a small
+      temporary canvas to create larger pixel blocks, then quantized to the
+      configured palette (up to 256 colors). Optional Floyd-Steinberg dithering
+      distributes color error between neighboring pixels to create smoother
+      gradients. Transparency is preserved using an alpha threshold, and
+      pixelated rendering keeps enlarged edges crisp.
     </p>
 
     <div class="gallery">

@@ -1,0 +1,76 @@
+<main>
+      <h1>Pixel Art Image Generator</h1>
+      <p class="subtitle">
+        Pixel width sets the low-resolution pixel grid, while the palette limits
+        the number of colors. Optional Floyd-Steinberg dithering distributes
+        color error between neighboring pixels. The result is then enlarged with
+        crisp pixel edges to match the original image dimensions, while
+        retaining transparency.
+      </p>
+      <p class="subtitle">
+        <b>Upload an image, adjust the settings, and export the result.</b>
+      </p>
+
+      <div class="toolbar">
+        <div class="control">
+          <label for="image-upload">Image</label>
+          <input id="image-upload" type="file" accept="image/*" />
+        </div>
+
+        <div class="control range-control">
+          <label for="width-control">Pixel width</label>
+          <div class="control-row">
+            <input
+              id="width-control"
+              type="range"
+              min="16"
+              max="240"
+              value="96"
+            />
+            <span id="width-value">96 px</span>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="palette-control">Palette</label>
+          <select id="palette-control">
+            <option value="16">16 colors</option>
+            <option value="32">32 colors</option>
+            <option value="64">64 colors</option>
+            <option value="128">128 colors</option>
+            <option value="256" selected>256 colors</option>
+          </select>
+        </div>
+
+        <label class="control checkbox-control" for="dither-control">
+          <input id="dither-control" type="checkbox" checked />
+          <span>Dithering</span>
+        </label>
+      </div>
+
+      <div class="workspace">
+        <section class="panel">
+          <h2>Original</h2>
+          <div class="canvas-wrap" id="original-wrap">
+            <span class="empty-state">Choose an image to begin</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Pixelated</h2>
+          <div class="canvas-wrap" id="pixelated-wrap">
+            <span class="empty-state">The result will appear here</span>
+          </div>
+          <div class="panel-actions">
+            <button
+              id="download-button"
+              type="button"
+              class="secondary"
+              disabled
+            >
+              Download PNG
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
