@@ -14,33 +14,10 @@
       and scaled sharply.
     </p>
 
-    <!-- Live controls to test dynamic updates of data-pixel-* attributes -->
-    <div class="controls">
-      <label>
-        Global base width (px):
-        <input type="range" id="ctrl-width" min="32" max="180" value="96" />
-        <span id="ctrl-width-val">96</span>
-      </label>
-
-      <label>
-        Global palette:
-        <select id="ctrl-colors">
-          <option value="256" selected>256 colors</option>
-          <option value="128">128 colors</option>
-          <option value="64">64 colors</option>
-        </select>
-      </label>
-
-      <label>
-        <input type="checkbox" id="ctrl-dither" checked />
-        Dithering (Floyd-Steinberg)
-      </label>
-    </div>
-
     <div class="gallery">
       <!-- 1. Panoramic landscape photograph -->
       <div class="card">
-        <h2>1. Landscape Photograph (Global Configuration)</h2>
+        <h2>1. Landscape Photograph</h2>
         <p><code>data-pixel-width="180" data-pixel-colors="256"</code></p>
         <div class="checkerboard">
           <img
@@ -64,7 +41,7 @@
 
       <!-- 2. High-contrast nocturnal city scene -->
       <div class="card">
-        <h2>2. Neon Night Scene (256 colors, 112px)</h2>
+        <h2>2. Neon Night Scene (32 colors, 112px)</h2>
         <p><code>data-pixel-width="112" data-pixel-colors="32"</code></p>
         <div class="checkerboard">
           <img
@@ -259,30 +236,98 @@
           keepDisplaySize: false, // In the demo, let CSS control the responsive width
         });
 
-        // Interactive controls to demonstrate live changes to data-pixel-* attributes
-        const widthInput = document.getElementById("ctrl-width");
-        const widthVal = document.getElementById("ctrl-width-val");
-        const colorsSelect = document.getElementById("ctrl-colors");
-        const ditherCheck = document.getElementById("ctrl-dither");
-        const targets = document.querySelectorAll(".demo-target");
+        document.querySelectorAll(".card").forEach((card, index) => {
+          const image = card.querySelector("img.demo-target");
+          if (!image) return;
 
-        widthInput.addEventListener("input", () => {
-          widthVal.textContent = widthInput.value;
-          targets.forEach((img) => {
-            img.dataset.pixelWidth = widthInput.value;
-          });
-        });
+          const initialWidth = image.dataset.pixelWidth || "96";
+          const initialColors = image.dataset.pixelColors || "256";
+          const initialDither =
+            image.dataset.pixelDither === undefined
+              ? true
+              : image.dataset.pixelDither === "true";
 
-        colorsSelect.addEventListener("change", () => {
-          targets.forEach((img) => {
-            img.dataset.pixelColors = colorsSelect.value;
-          });
-        });
+          const controls = document.createElement("div");
+          controls.className = "controls";
 
-        ditherCheck.addEventListener("change", () => {
-          targets.forEach((img) => {
-            img.dataset.pixelDither = String(ditherCheck.checked);
+          const widthLabel = document.createElement("label");
+          widthLabel.append(document.createTextNode("Width (px): "));
+          const widthInput = document.createElement("input");
+          widthInput.type = "range";
+          widthInput.min = "32";
+          widthInput.max = "180";
+          widthInput.value = initialWidth;
+          widthInput.setAttribute("aria-label", `Image ${index + 1} width`);
+          const widthValue = document.createElement("span");
+          widthValue.textContent = initialWidth;
+          widthLabel.append(widthInput, widthValue);
+
+          const paletteLabel = document.createElement("label");
+          paletteLabel.append(document.createTextNode("Palette: "));
+          const paletteSelect = document.createElement("select");
+          paletteSelect.setAttribute("aria-label", `Image ${index + 1} palette`);
+          [16, 32, 64, 128, 256].forEach((colors) => {
+            const option = document.createElement("option");
+            option.value = String(colors);
+            option.textContent = `${colors} colors`;
+            paletteSelect.append(option);
           });
+          paletteSelect.value = [16, 32, 64, 128, 256].includes(
+            Number(initialColors),
+          )
+            ? initialColors
+            : "256";
+          paletteLabel.append(paletteSelect);
+
+          const ditherLabel = document.createElement("label");
+          const ditherCheck = document.createElement("input");
+          ditherCheck.type = "checkbox";
+          ditherCheck.checked = initialDither;
+          ditherCheck.setAttribute(
+            "aria-label",
+            `Image ${index + 1} dithering`,
+          );
+          ditherLabel.append(ditherCheck, document.createTextNode(" Dithering"));
+
+          controls.append(widthLabel, paletteLabel, ditherLabel);
+          card.insertBefore(controls, card.querySelector(".checkerboard"));
+
+          const attributesCode = card.querySelector(":scope > p code");
+          const updateAttributesCode = () => {
+            if (!attributesCode) return;
+            attributesCode.textContent =
+              `data-pixel-width="${image.dataset.pixelWidth}" ` +
+              `data-pixel-colors="${image.dataset.pixelColors}"`;
+            if (image.dataset.pixelDither !== undefined) {
+              attributesCode.textContent +=
+                ` data-pixel-dither="${image.dataset.pixelDither}"`;
+            }
+            if (image.dataset.pixelSmooth !== undefined) {
+              attributesCode.textContent +=
+                ` data-pixel-smooth="${image.dataset.pixelSmooth}"`;
+            }
+          };
+
+          widthInput.addEventListener("input", () => {
+            widthValue.textContent = widthInput.value;
+            image.dataset.pixelWidth = widthInput.value;
+            updateAttributesCode();
+          });
+
+          paletteSelect.addEventListener("change", () => {
+            image.dataset.pixelColors = paletteSelect.value;
+            updateAttributesCode();
+          });
+
+          ditherCheck.addEventListener("change", () => {
+            image.dataset.pixelDither = String(ditherCheck.checked);
+            updateAttributesCode();
+          });
+
+          image.dataset.pixelWidth = String(initialWidth);
+          image.dataset.pixelColors = String(paletteSelect.value);
+          image.dataset.pixelDither = String(initialDither);
+          updateAttributesCode();
         });
       });
     </script>

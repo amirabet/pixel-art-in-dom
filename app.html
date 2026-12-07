@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Art Image Generator</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, BlinkSegoe UI, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        background: #121216;
+        color: #f4f4f5;
+      }
+
+      main {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+      }
+
+      .subtitle {
+        margin: 0 0 24px;
+        color: #a1a1aa;
+      }
+
+      .toolbar,
+      .panel {
+        border: 1px solid #30303a;
+        border-radius: 12px;
+        background: #1c1c24;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 16px;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+
+      .control {
+        display: grid;
+        gap: 7px;
+        min-width: 170px;
+      }
+
+      .control.range-control {
+        min-width: 220px;
+      }
+
+      .control-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      input[type="range"] {
+        width: 180px;
+      }
+
+      select,
+      button,
+      input[type="file"] {
+        font: inherit;
+      }
+
+      select {
+        height: 38px;
+        border: 1px solid #454552;
+        border-radius: 6px;
+        padding: 0 10px;
+        background: #272732;
+        color: #fff;
+      }
+
+      button {
+        height: 38px;
+        border: 0;
+        border-radius: 6px;
+        padding: 0 14px;
+        background: #818cf8;
+        color: #111827;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: #353542;
+        color: #fff;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .checkbox-control {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        min-width: 150px;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .panel {
+        min-width: 0;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 1rem;
+      }
+
+      .canvas-wrap {
+        display: grid;
+        flex: none;
+        height: clamp(260px, 60vh, 520px);
+        min-height: 260px;
+        place-items: center;
+        overflow: hidden;
+        padding: 16px;
+        border-radius: 8px;
+        background-color: #292933;
+        background-image:
+          linear-gradient(45deg, #343440 25%, transparent 25%),
+          linear-gradient(-45deg, #343440 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #343440 75%),
+          linear-gradient(-45deg, transparent 75%, #343440 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      }
+
+      canvas,
+      img {
+        display: block;
+        max-width: 100%;
+        max-height: 520px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+      }
+
+      .canvas-wrap > img {
+        max-height: 100%;
+      }
+
+      canvas {
+        image-rendering: pixelated;
+      }
+
+      #pixelated-wrap {
+        overflow: auto;
+        place-items: safe center;
+      }
+
+      #pixelated-wrap canvas {
+        max-width: none;
+        max-height: none;
+      }
+
+      .panel-actions {
+        display: flex;
+        justify-content: flex-end;
+        padding-top: 12px;
+      }
+
+      .empty-state {
+        color: #b4b4be;
+        text-align: center;
+        padding: 24px;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 14px;
+        }
+
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+
+        .canvas-wrap {
+          height: clamp(260px, 60vh, 420px);
+        }
+
+        .control,
+        .control.range-control {
+          min-width: 100%;
+        }
+
+        input[type="range"] {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pixel Art Image Generator</h1>
+      <p class="subtitle">Upload an image, adjust the settings, and export the result.</p>
+
+      <div class="toolbar">
+        <div class="control">
+          <label for="image-upload">Image</label>
+          <input id="image-upload" type="file" accept="image/*" />
+        </div>
+
+        <div class="control range-control">
+          <label for="width-control">Pixel width</label>
+          <div class="control-row">
+            <input id="width-control" type="range" min="16" max="240" value="96" />
+            <span id="width-value">96 px</span>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="palette-control">Palette</label>
+          <select id="palette-control">
+            <option value="16">16 colors</option>
+            <option value="32">32 colors</option>
+            <option value="64">64 colors</option>
+            <option value="128">128 colors</option>
+            <option value="256" selected>256 colors</option>
+          </select>
+        </div>
+
+        <label class="control checkbox-control" for="dither-control">
+          <input id="dither-control" type="checkbox" checked />
+          <span>Dithering</span>
+        </label>
+
+      </div>
+
+      <div class="workspace">
+        <section class="panel">
+          <h2>Original</h2>
+          <div class="canvas-wrap" id="original-wrap">
+            <span class="empty-state">Choose an image to begin</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Pixelated</h2>
+          <div class="canvas-wrap" id="pixelated-wrap">
+            <span class="empty-state">The result will appear here</span>
+          </div>
+          <div class="panel-actions">
+            <button id="download-button" type="button" class="secondary" disabled>
+              Download PNG
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const uploadInput = document.getElementById("image-upload");
+      const widthControl = document.getElementById("width-control");
+      const widthValue = document.getElementById("width-value");
+      const paletteControl = document.getElementById("palette-control");
+      const ditherControl = document.getElementById("dither-control");
+      const downloadButton = document.getElementById("download-button");
+      const originalWrap = document.getElementById("original-wrap");
+      const pixelatedWrap = document.getElementById("pixelated-wrap");
+
+      let sourceImage = null;
+      let sourceUrl = null;
+      let outputCanvas = null;
+      let renderTimer = null;
+
+      uploadInput.addEventListener("change", () => {
+        const file = uploadInput.files[0];
+        if (!file || !file.type.startsWith("image/")) return;
+
+        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+        sourceUrl = URL.createObjectURL(file);
+
+        const image = new Image();
+        image.onload = () => {
+          sourceImage = image;
+
+          const preview = image.cloneNode();
+          preview.alt = "Uploaded original";
+          originalWrap.replaceChildren(preview);
+          renderPixelArt();
+        };
+        image.onerror = () => {
+          sourceImage = null;
+          downloadButton.disabled = true;
+          originalWrap.innerHTML =
+            '<span class="empty-state">Unable to load this image</span>';
+          pixelatedWrap.innerHTML =
+            '<span class="empty-state">The result will appear here</span>';
+        };
+        image.src = sourceUrl;
+      });
+
+      [widthControl, paletteControl, ditherControl].forEach((control) => {
+        control.addEventListener(control.type === "checkbox" ? "change" : "input", scheduleRender);
+      });
+
+      widthControl.addEventListener("input", () => {
+        widthValue.textContent = `${widthControl.value} px`;
+      });
+
+      downloadButton.addEventListener("click", () => {
+        if (!outputCanvas) return;
+        const link = document.createElement("a");
+        link.download = "pixel-art.png";
+        link.href = outputCanvas.toDataURL("image/png");
+        link.click();
+      });
+
+      function scheduleRender() {
+        if (!sourceImage) return;
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(renderPixelArt, 70);
+      }
+
+      function findNearestColor(r, g, b, palette) {
+        let nearest = palette[0];
+        let nearestDistance = Infinity;
+
+        for (const color of palette) {
+          const dr = r - color[0];
+          const dg = g - color[1];
+          const db = b - color[2];
+          const distance = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = color;
+          }
+        }
+        return nearest;
+      }
+
+      function buildPalette(pixels, maxColors) {
+        if (!pixels.length) return [[0, 0, 0]];
+
+        let buckets = [pixels];
+
+        while (buckets.length < maxColors) {
+          let bestBucket = -1;
+          let bestRange = -1;
+          let splitChannel = 0;
+
+          for (let i = 0; i < buckets.length; i++) {
+            const bucket = buckets[i];
+            if (bucket.length < 2) continue;
+
+            for (let channel = 0; channel < 3; channel++) {
+              let min = 255;
+              let max = 0;
+              for (const pixel of bucket) {
+                min = Math.min(min, pixel[channel]);
+                max = Math.max(max, pixel[channel]);
+              }
+
+              const range = max - min;
+              if (range > bestRange) {
+                bestRange = range;
+                bestBucket = i;
+                splitChannel = channel;
+              }
+            }
+          }
+
+          if (bestBucket === -1 || bestRange === 0) break;
+
+          const target = buckets[bestBucket];
+          target.sort((a, b) => a[splitChannel] - b[splitChannel]);
+          const middle = Math.floor(target.length / 2);
+          const left = target.slice(0, middle);
+          const right = target.slice(middle);
+          if (!left.length || !right.length) break;
+
+          buckets.splice(bestBucket, 1, left, right);
+        }
+
+        return buckets.map((bucket) => {
+          const sums = [0, 0, 0];
+          for (const pixel of bucket) {
+            sums[0] += pixel[0];
+            sums[1] += pixel[1];
+            sums[2] += pixel[2];
+          }
+          return sums.map((sum) =>
+            Math.round(sum / bucket.length),
+          );
+        });
+      }
+
+      function renderPixelArt() {
+        if (!sourceImage) return;
+
+        const targetWidth = Number(widthControl.value);
+        const maxColors = Number(paletteControl.value);
+        const useDither = ditherControl.checked;
+        const aspect =
+          sourceImage.naturalHeight / sourceImage.naturalWidth || 1;
+        const width = Math.max(1, targetWidth);
+        const height = Math.max(1, Math.round(width * aspect));
+
+        const pixelCanvas = document.createElement("canvas");
+        pixelCanvas.width = width;
+        pixelCanvas.height = height;
+
+        const context = pixelCanvas.getContext("2d", {
+          willReadFrequently: true,
+        });
+        context.clearRect(0, 0, width, height);
+        context.imageSmoothingEnabled = false;
+        context.drawImage(sourceImage, 0, 0, width, height);
+
+        const imageData = context.getImageData(0, 0, width, height);
+        const data = imageData.data;
+        const opaquePixels = [];
+        const buffer = new Float32Array(data.length);
+
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] >= 128) {
+            buffer[i] = data[i];
+            buffer[i + 1] = data[i + 1];
+            buffer[i + 2] = data[i + 2];
+            buffer[i + 3] = 255;
+            opaquePixels.push([data[i], data[i + 1], data[i + 2]]);
+          } else {
+            buffer[i + 3] = 0;
+          }
+        }
+
+        const palette = buildPalette(opaquePixels, maxColors);
+
+        const addError = (x, y, redError, greenError, blueError, weight) => {
+          if (x < 0 || x >= width || y < 0 || y >= height) return;
+          const index = (y * width + x) * 4;
+          if (buffer[index + 3] === 0) return;
+          buffer[index] = Math.max(
+            0,
+            Math.min(255, buffer[index] + redError * weight),
+          );
+          buffer[index + 1] = Math.max(
+            0,
+            Math.min(255, buffer[index + 1] + greenError * weight),
+          );
+          buffer[index + 2] = Math.max(
+            0,
+            Math.min(255, buffer[index + 2] + blueError * weight),
+          );
+        };
+
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const index = (y * width + x) * 4;
+            if (buffer[index + 3] === 0) {
+              data[index] = 0;
+              data[index + 1] = 0;
+              data[index + 2] = 0;
+              data[index + 3] = 0;
+              continue;
+            }
+
+            const oldRed = buffer[index];
+            const oldGreen = buffer[index + 1];
+            const oldBlue = buffer[index + 2];
+            const [newRed, newGreen, newBlue] = findNearestColor(
+              oldRed,
+              oldGreen,
+              oldBlue,
+              palette,
+            );
+
+            data[index] = newRed;
+            data[index + 1] = newGreen;
+            data[index + 2] = newBlue;
+            data[index + 3] = 255;
+
+            if (useDither) {
+              const redError = oldRed - newRed;
+              const greenError = oldGreen - newGreen;
+              const blueError = oldBlue - newBlue;
+              addError(x + 1, y, redError, greenError, blueError, 7 / 16);
+              addError(x - 1, y + 1, redError, greenError, blueError, 3 / 16);
+              addError(x, y + 1, redError, greenError, blueError, 5 / 16);
+              addError(x + 1, y + 1, redError, greenError, blueError, 1 / 16);
+            }
+          }
+        }
+
+        context.putImageData(imageData, 0, 0);
+
+        const originalPreview = originalWrap.querySelector("img");
+        const previewBounds = originalPreview.getBoundingClientRect();
+        outputCanvas = document.createElement("canvas");
+        outputCanvas.width = sourceImage.naturalWidth;
+        outputCanvas.height = sourceImage.naturalHeight;
+        outputCanvas.style.width = `${previewBounds.width}px`;
+        outputCanvas.style.height = `${previewBounds.height}px`;
+        const outputContext = outputCanvas.getContext("2d");
+        outputContext.imageSmoothingEnabled = false;
+        outputContext.drawImage(
+          pixelCanvas,
+          0,
+          0,
+          outputCanvas.width,
+          outputCanvas.height,
+        );
+
+        pixelatedWrap.replaceChildren(outputCanvas);
+        downloadButton.disabled = false;
+      }
+
+      window.addEventListener("beforeunload", () => {
+        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      });
+    </script>
+  </body>
+</html>
