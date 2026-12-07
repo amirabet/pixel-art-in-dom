@@ -33,3 +33,7 @@ step or server-side image processing is required.
 Palette options are 16, 32, 64, 128, and 256 colors. The pixel width controls
 the processing resolution; the displayed and downloaded result retains the
 source image's dimensions.
+
+## License
+
+This project is released under the [MIT License](./LICENSE).
