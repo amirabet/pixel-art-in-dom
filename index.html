@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Pixel Art Demo (128/256 Colors + Transparency)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="pixel-art.css" />
+  </head>
+  <body>
+    <h1>Universal Pixel Art Converter in the DOM</h1>
+    <p>
+      All images with the <code>.pixel-art</code> class are reduced on a small
+      temporary canvas to create larger pixel blocks, then quantized to the
+      configured palette (up to 256 colors). Optional Floyd-Steinberg dithering
+      distributes color error between neighboring pixels to create smoother
+      gradients. Transparency is preserved using an alpha threshold, and
+      pixelated rendering keeps enlarged edges crisp.
+    </p>
+    <p>
+      <a
+        class="codepen-link"
+        href="https://codepen.io/editor/amirabet/pen/01a2519b-35a9-761c-b1ef-8122bffe1670"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Open this demo in CodePen</a
+      >
+      <span aria-hidden="true"> · </span>
+      <a class="codepen-link" href="app.html">Open the standalone image app</a>
+    </p>
+
+    <div class="gallery">
+      <!-- 1. Panoramic landscape photograph -->
+      <div class="card">
+        <h2>1. Landscape Photograph</h2>
+        <p><code>data-pixel-width="180" data-pixel-colors="256"</code></p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="180"
+            data-pixel-colors="256"
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+            alt="Mountain landscape"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+            alt="Mountain landscape"
+          />
+        </div>
+      </div>
+
+      <!-- 2. High-contrast nocturnal city scene -->
+      <div class="card">
+        <h2>2. Neon Night Scene (32 colors, 112px)</h2>
+        <p><code>data-pixel-width="112" data-pixel-colors="32"</code></p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="112"
+            data-pixel-colors="32"
+            src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80"
+            alt="Nighttime city"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80"
+            alt="Nighttime city"
+          />
+        </div>
+      </div>
+
+      <!-- 3. Square macro/nature photograph -->
+      <div class="card">
+        <h2>3. Macro Photograph (56px, very retro)</h2>
+        <p><code>data-pixel-width="56" data-pixel-colors="128"</code></p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="56"
+            data-pixel-colors="128"
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
+            alt="Macro flowers"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
+            alt="Macro flowers"
+          />
+        </div>
+      </div>
+
+      <!-- 4. Starry night in pixel art style -->
+      <div class="card">
+        <h2>4. Starry Night (56px, very retro)</h2>
+        <p><code>data-pixel-width="56" data-pixel-colors="128"</code></p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="56"
+            data-pixel-colors="128"
+            src="https://upload.wikimedia.org/wikipedia/commons/6/66/VanGogh-starry_night_ballance1.jpg"
+            alt="Macro flowers"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://upload.wikimedia.org/wikipedia/commons/6/66/VanGogh-starry_night_ballance1.jpg"
+            alt="Macro flowers"
+          />
+        </div>
+      </div>
+
+      <!-- 5. Vertical portrait with 128 colors -->
+      <div class="card">
+        <h2>5. Vertical Portrait (128 colors, 80px)</h2>
+        <p><code>data-pixel-width="80" data-pixel-colors="128"</code></p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="80"
+            data-pixel-colors="128"
+            data-pixel-dither="true"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+            alt="Portrait"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+            alt="Portrait"
+          />
+        </div>
+      </div>
+
+      <!-- 6. PNG with transparency (no dithering) -->
+      <div class="card">
+        <h2>6. PNG with Transparency (No dithering)</h2>
+        <p>
+          <code
+            >data-pixel-width="64" data-pixel-colors="128"
+            data-pixel-dither="false"</code
+          >
+        </p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="64"
+            data-pixel-colors="128"
+            data-pixel-dither="false"
+            src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"
+            alt="Dice with PNG transparency"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"
+            alt="Dice with PNG transparency"
+          />
+        </div>
+      </div>
+
+      <!-- 7. Rasterized vector illustration/logo with transparency -->
+      <div class="card">
+        <h2>7. Icon/Illustration with Transparency</h2>
+        <p>
+          <code
+            >data-pixel-width="72" data-pixel-colors="256"
+            data-pixel-smooth="true"</code
+          >
+        </p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="72"
+            data-pixel-colors="256"
+            data-pixel-smooth="true"
+            src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
+            alt="Logo with transparent background"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
+            alt="Logo with transparent background"
+          />
+        </div>
+      </div>
+
+      <!-- 8. Color icon -->
+      <div class="card">
+        <h2>8. Color Icon with Transparency</h2>
+        <p><code>data-pixel-width="56" data-pixel-colors="128"</code></p>
+        <div class="checkerboard">
+          <img
+            class="pixel-art demo-target"
+            crossorigin="anonymous"
+            data-pixel-width="56"
+            data-pixel-colors="128"
+            src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Kawaii_earth_clipart.svg"
+            alt="Macro flowers"
+          />
+        </div>
+        <div class="checkerboard original">
+          <h3>Original</h3>
+          <img
+            crossorigin="anonymous"
+            data-pixel-width="56"
+            data-pixel-colors="128"
+            src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Kawaii_earth_clipart.svg"
+            alt="Macro flowers"
+          />
+        </div>
+      </div>
+    </div>
+
+    <script src="pixel-art.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Initialize universal processing for the .pixel-art class
+        PixelArt.init("pixel-art", {
+          targetWidth: 96,
+          maxColors: 256,
+          useDither: true,
+          alphaThreshold: 128,
+          smoothDownscale: false,
+          keepDisplaySize: false, // In the demo, let CSS control the responsive width
+        });
+
+        document.querySelectorAll(".card").forEach((card, index) => {
+          const image = card.querySelector("img.demo-target");
+          if (!image) return;
+
+          const initialWidth = image.dataset.pixelWidth || "96";
+          const initialColors = image.dataset.pixelColors || "256";
+          const initialDither =
+            image.dataset.pixelDither === undefined
+              ? true
+              : image.dataset.pixelDither === "true";
+
+          const controls = document.createElement("div");
+          controls.className = "controls";
+
+          const widthLabel = document.createElement("label");
+          widthLabel.append(document.createTextNode("Width (px): "));
+          const widthInput = document.createElement("input");
+          widthInput.type = "range";
+          widthInput.min = "32";
+          widthInput.max = "180";
+          widthInput.value = initialWidth;
+          widthInput.setAttribute("aria-label", `Image ${index + 1} width`);
+          const widthValue = document.createElement("span");
+          widthValue.textContent = initialWidth;
+          widthLabel.append(widthInput, widthValue);
+
+          const paletteLabel = document.createElement("label");
+          paletteLabel.append(document.createTextNode("Palette: "));
+          const paletteSelect = document.createElement("select");
+          paletteSelect.setAttribute("aria-label", `Image ${index + 1} palette`);
+          [16, 32, 64, 128, 256].forEach((colors) => {
+            const option = document.createElement("option");
+            option.value = String(colors);
+            option.textContent = `${colors} colors`;
+            paletteSelect.append(option);
+          });
+          paletteSelect.value = [16, 32, 64, 128, 256].includes(
+            Number(initialColors),
+          )
+            ? initialColors
+            : "256";
+          paletteLabel.append(paletteSelect);
+
+          const ditherLabel = document.createElement("label");
+          const ditherCheck = document.createElement("input");
+          ditherCheck.type = "checkbox";
+          ditherCheck.checked = initialDither;
+          ditherCheck.setAttribute(
+            "aria-label",
+            `Image ${index + 1} dithering`,
+          );
+          ditherLabel.append(ditherCheck, document.createTextNode(" Dithering"));
+
+          controls.append(widthLabel, paletteLabel, ditherLabel);
+          card.insertBefore(controls, card.querySelector(".checkerboard"));
+
+          const attributesCode = card.querySelector(":scope > p code");
+          const updateAttributesCode = () => {
+            if (!attributesCode) return;
+            attributesCode.textContent =
+              `data-pixel-width="${image.dataset.pixelWidth}" ` +
+              `data-pixel-colors="${image.dataset.pixelColors}"`;
+            if (image.dataset.pixelDither !== undefined) {
+              attributesCode.textContent +=
+                ` data-pixel-dither="${image.dataset.pixelDither}"`;
+            }
+            if (image.dataset.pixelSmooth !== undefined) {
+              attributesCode.textContent +=
+                ` data-pixel-smooth="${image.dataset.pixelSmooth}"`;
+            }
+          };
+
+          widthInput.addEventListener("input", () => {
+            widthValue.textContent = widthInput.value;
+            image.dataset.pixelWidth = widthInput.value;
+            updateAttributesCode();
+          });
+
+          paletteSelect.addEventListener("change", () => {
+            image.dataset.pixelColors = paletteSelect.value;
+            updateAttributesCode();
+          });
+
+          ditherCheck.addEventListener("change", () => {
+            image.dataset.pixelDither = String(ditherCheck.checked);
+            updateAttributesCode();
+          });
+
+          image.dataset.pixelWidth = String(initialWidth);
+          image.dataset.pixelColors = String(paletteSelect.value);
+          image.dataset.pixelDither = String(initialDither);
+          updateAttributesCode();
+        });
+      });
+    </script>
+  </body>
+</html>
